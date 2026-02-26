@@ -8,10 +8,10 @@ Stop prompting blindly. This template gives you a structured, repeatable process
 
 ## What's Included
 
-| File | Description |
-|---|---|
-| [`vibe-coding-guide.md`](vibe-coding-guide.md) | Complete 5-phase methodology with prompt templates, design system blueprints, and execution strategies |
-| [`claude-code-skills-recommendations.md`](claude-code-skills-recommendations.md) | Curated list of Claude Code skills — official, community, and custom — to supercharge your workflow |
+| File                                                                             | Description                                                                                            |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| [`vibe-coding-guide.md`](vibe-coding-guide.md)                                   | Complete 5-phase methodology with prompt templates, design system blueprints, and execution strategies |
+| [`claude-code-skills-recommendations.md`](claude-code-skills-recommendations.md) | Curated list of Claude Code skills — official, community, and custom — to supercharge your workflow    |
 
 ---
 
@@ -35,7 +35,7 @@ The guide is stack-agnostic, but defaults to a modern web stack:
 
 - **Framework:** Astro / Nuxt / SvelteKit
 - **Styling:** Tailwind CSS / UnoCSS
-- **Animations:** GSAP / Motion One
+- **Animations:** GSAP / Motion One / Framer Motion
 - **Language:** TypeScript
 - **Deployment:** Netlify / Cloudflare Pages
 
@@ -57,4 +57,4 @@ Check [`claude-code-skills-recommendations.md`](claude-code-skills-recommendatio
 
 ---
 
-*Built for vibe coders who treat AI as a creative partner, not just a code generator.*
+_Built for vibe coders who treat AI as a creative partner, not just a code generator._
