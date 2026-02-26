@@ -1,6 +1,6 @@
 # 🧠 Vibe Coding Mastery: The Complete Guide to Prompting & Planning Web Apps with Claude Code
 
-> *"Don't code the app. Describe the world you want — and let the AI build it."*
+> _"Don't code the app. Describe the world you want — and let the AI build it."_
 
 ---
 
@@ -67,10 +67,10 @@ Visual References:
 
 ```
 Tech Stack:
-→ Framework: [Next.js / Astro / Vanilla / etc.]
-→ Styling: [Tailwind / CSS Modules / Vanilla CSS]
+→ Framework: [Astro / Nuxt / SvelteKit / etc.]
+→ Styling: [Tailwind / UnoCSS / CSS Modules / Vanilla CSS]
 → Dependencies: [Minimal / None / Specific libraries]
-→ Deployment: [Vercel / Netlify / Static / etc.]
+→ Deployment: [Netlify / Cloudflare Pages / Static / etc.]
 → Responsive: [Mobile-first / Desktop-first / Both]
 ```
 
@@ -102,6 +102,7 @@ One paragraph. What is this thing?
 
 ```markdown
 ## Project Overview
+
 Build a [app name] — a [one-line description]. The app should feel
 [aesthetic adjectives: minimal, cinematic, editorial, playful, etc.].
 The target audience is [who]. The app will be deployed on [where].
@@ -113,10 +114,11 @@ Be explicit. Ambiguity here = chaos later.
 
 ```markdown
 ## Tech Stack
-- Framework: Next.js 14 (App Router)
-- Styling: Tailwind CSS
-- Animations: Framer Motion
-- Icons: Lucide React
+
+- Framework: Astro (or Nuxt / SvelteKit)
+- Styling: Tailwind CSS (or UnoCSS)
+- Animations: GSAP (or Motion One or Framer Motion)
+- Icons: Iconify / Lucide
 - Font: Inter (headings), JetBrains Mono (code)
 - No external API calls unless specified
 - Mobile-responsive (mobile-first approach)
@@ -131,6 +133,7 @@ Define the visual language before any code is written.
 ## Design System
 
 ### Colors
+
 - Background: #0A0A0A
 - Surface: #141414
 - Primary text: #FAFAFA
@@ -139,17 +142,20 @@ Define the visual language before any code is written.
 - Border: rgba(255,255,255,0.06)
 
 ### Typography
+
 - H1: 4rem/5rem, font-weight 700, letter-spacing -0.02em
 - H2: 2.5rem/3rem, font-weight 600
 - Body: 1rem/1.6rem, font-weight 400
 - Caption: 0.875rem, font-weight 400, color secondary
 
 ### Spacing
+
 - Section padding: 120px vertical
 - Content max-width: 1200px
 - Component gap: 24px
 
 ### Effects
+
 - Border radius: 12px (cards), 8px (buttons), 4px (inputs)
 - Shadows: Use subtle glow effects, not drop shadows
 - Transitions: 0.3s ease for hovers, 0.6s ease-out for entrances
@@ -163,22 +169,27 @@ Break the app into pages/sections. For each one, describe **what the user sees a
 ## Pages
 
 ### Page 1: Landing / Hero
+
 **What the user sees:**
+
 - Full-viewport hero with large headline typography
 - Subtle animated background (gradient mesh or noise)
 - A single CTA button that pulses gently
 - Navigation bar: transparent, fixed, logo left, links right
 
 **What the user does:**
+
 - Scrolls down to discover content
 - Clicks CTA to navigate to main dashboard
 
 **Technical notes:**
+
 - Hero text uses clip-path reveal animation on load
 - Nav becomes solid on scroll (use Intersection Observer)
 - Background animation must not affect performance (< 2% CPU)
 
 ### Page 2: Dashboard
+
 [...continue for each page...]
 ```
 
@@ -190,17 +201,20 @@ List every reusable component and its behavior.
 ## Components
 
 ### <NavBar />
+
 - Fixed top, transparent → solid on scroll
 - Logo (left), links (center), CTA button (right)
 - Mobile: hamburger menu with slide-in drawer
 - Active link: underline accent animation
 
 ### <Card />
+
 - Props: title, description, icon, link
 - Hover: subtle scale(1.02) + border glow
 - Mobile: full width, stacked layout
 
 ### <Button variant="primary|secondary|ghost" />
+
 - Primary: filled accent, white text
 - Secondary: outlined, accent border
 - Ghost: no border, text only
@@ -213,32 +227,31 @@ Define it upfront so Claude doesn't improvise.
 
 ```markdown
 ## File Structure
-```
+
 src/
-├── app/
-│   ├── layout.tsx
-│   ├── page.tsx
-│   ├── dashboard/
-│   │   └── page.tsx
-│   └── globals.css
+├── pages/
+│ ├── index.astro
+│ ├── dashboard.astro
+│ └── [...slug].astro
+├── layouts/
+│ └── BaseLayout.astro
 ├── components/
-│   ├── ui/
-│   │   ├── Button.tsx
-│   │   ├── Card.tsx
-│   │   └── NavBar.tsx
-│   ├── sections/
-│   │   ├── Hero.tsx
-│   │   ├── Features.tsx
-│   │   └── Footer.tsx
-│   └── layout/
-│       └── Container.tsx
+│ ├── ui/
+│ │ ├── Button.tsx
+│ │ ├── Card.tsx
+│ │ └── NavBar.tsx
+│ ├── sections/
+│ │ ├── Hero.tsx
+│ │ ├── Features.tsx
+│ │ └── Footer.tsx
+│ └── layout/
+│ └── Container.tsx
 ├── lib/
-│   └── utils.ts
+│ └── utils.ts
 ├── styles/
-│   └── tokens.css
+│ └── tokens.css
 └── public/
-    └── fonts/
-```
+└── fonts/
 ```
 
 ---
@@ -306,15 +319,19 @@ Create a `CLAUDE.md` file in your project root. This is the file Claude Code rea
 # CLAUDE.md
 
 ## Project: [App Name]
+
 ## Current Milestone: 2 — Core Content
+
 ## Last Completed: NavBar, Footer, Layout shell
 
 ## Commands
+
 - `npm run dev` → starts dev server on port 3000
 - `npm run build` → production build
 - `npm run lint` → linting
 
 ## Rules
+
 - Always use TypeScript
 - Always use Tailwind for styling
 - Components go in src/components/
@@ -323,6 +340,7 @@ Create a `CLAUDE.md` file in your project root. This is the file Claude Code rea
 - Commit after each major component is complete
 
 ## Current Task
+
 Build the Hero section with animated headline reveal.
 See design spec in docs/DESIGN.md for colors and typography.
 ```
@@ -330,12 +348,14 @@ See design spec in docs/DESIGN.md for colors and typography.
 **Rule 3: Prompt in Layers, Not Monoliths**
 
 Bad:
+
 ```
 Build me a full landing page with hero, features, pricing, testimonials,
 FAQ, and footer with animations and responsive design.
 ```
 
 Good:
+
 ```
 Let's build the Hero section for the landing page.
 
@@ -354,6 +374,7 @@ Reference the design tokens in globals.css for colors and spacing.
 **Rule 4: Review Before Moving On**
 
 After each component:
+
 ```
 Before moving on, review what we just built:
 1. Does it match the design spec?
@@ -367,6 +388,7 @@ Fix any issues before we proceed to the next component.
 **Rule 5: Use Checkpoints**
 
 After completing each milestone:
+
 ```
 Let's do a checkpoint. Run the app and verify:
 - [ ] All pages render without errors
@@ -422,27 +444,27 @@ Just build the structure, no need for real content yet."
 
 ### ✅ Pro Patterns
 
-| Pattern | Why It Works |
-|---|---|
-| **Define design tokens first** | Every future prompt can reference a shared visual language |
-| **One component per prompt** | Focused output, easier to review and refine |
-| **Reference existing files** | "Match the style of Hero.tsx" keeps things consistent |
-| **Give anti-examples** | "Don't make it look like a SaaS template" prevents generic output |
-| **Ask for self-review** | "Review this for accessibility and performance" catches issues early |
-| **Use relative terms** | "Make it feel more spacious" works better than random pixel values |
-| **Commit frequently** | After every working component, commit so you can always roll back |
+| Pattern                        | Why It Works                                                         |
+| ------------------------------ | -------------------------------------------------------------------- |
+| **Define design tokens first** | Every future prompt can reference a shared visual language           |
+| **One component per prompt**   | Focused output, easier to review and refine                          |
+| **Reference existing files**   | "Match the style of Hero.tsx" keeps things consistent                |
+| **Give anti-examples**         | "Don't make it look like a SaaS template" prevents generic output    |
+| **Ask for self-review**        | "Review this for accessibility and performance" catches issues early |
+| **Use relative terms**         | "Make it feel more spacious" works better than random pixel values   |
+| **Commit frequently**          | After every working component, commit so you can always roll back    |
 
 ### ❌ Anti-Patterns
 
-| Anti-Pattern | What to Do Instead |
-|---|---|
-| **"Build me a full app"** | Break into milestones and components |
-| **Vague aesthetics: "make it cool"** | Reference specific sites, colors, typography |
-| **No file structure defined** | Define it before writing any code |
-| **Changing tech stack mid-project** | Lock it in during Phase 1 |
-| **Ignoring mobile until the end** | Mobile-first from the first component |
-| **Never testing until "done"** | Test after every milestone |
-| **Overloading a single prompt** | One clear task per prompt, layer complexity gradually |
+| Anti-Pattern                         | What to Do Instead                                    |
+| ------------------------------------ | ----------------------------------------------------- |
+| **"Build me a full app"**            | Break into milestones and components                  |
+| **Vague aesthetics: "make it cool"** | Reference specific sites, colors, typography          |
+| **No file structure defined**        | Define it before writing any code                     |
+| **Changing tech stack mid-project**  | Lock it in during Phase 1                             |
+| **Ignoring mobile until the end**    | Mobile-first from the first component                 |
+| **Never testing until "done"**       | Test after every milestone                            |
+| **Overloading a single prompt**      | One clear task per prompt, layer complexity gradually |
 
 ---
 
@@ -456,44 +478,55 @@ Copy and customize this for any project:
 # [PROJECT NAME] — Build Specification
 
 ## Role
+
 You are a senior full-stack developer building a [type] application.
 Write clean, production-quality [TypeScript/JavaScript] code.
 
 ## Overview
+
 [One paragraph describing the app, its purpose, and its feel.]
 
 ## Tech Stack
-- Framework: [e.g., Next.js 14]
-- Styling: [e.g., Tailwind CSS]
-- Animations: [e.g., Framer Motion / GSAP / CSS only]
-- Deployment: [e.g., Vercel]
+
+- Framework: [e.g., Astro / Nuxt / SvelteKit]
+- Styling: [e.g., Tailwind CSS / UnoCSS]
+- Animations: [e.g., GSAP / Motion One / CSS only]
+- Deployment: [e.g., Netlify / Cloudflare Pages]
 - Constraints: [e.g., No external APIs, vanilla only, etc.]
 
 ## Design System
+
 - Colors: [list key colors with hex codes]
 - Fonts: [list font families and weights]
 - Spacing: [section padding, max-widths]
 - Effects: [border-radius, shadows, transitions]
 
 ## Pages
+
 ### Page 1: [Name]
+
 - What user sees: [describe]
 - What user does: [describe]
 - Key components: [list]
 
 ### Page 2: [Name]
+
 [...repeat...]
 
 ## Components
+
 ### <ComponentName />
+
 - Purpose: [what it does]
 - Props: [what it accepts]
 - States: [default, hover, active, loading, error]
 
 ## File Structure
+
 [paste your planned structure]
 
 ## Milestones
+
 1. [Skeleton]
 2. [Core content]
 3. [Styling]
@@ -507,40 +540,45 @@ Write clean, production-quality [TypeScript/JavaScript] code.
 # CLAUDE.md
 
 ## Project
+
 Name: [App Name]
 Description: [One line]
 Tech: [Framework] + [Styling] + [Key libs]
 
 ## Commands
+
 - dev: `npm run dev`
 - build: `npm run build`
 - lint: `npm run lint`
 
 ## Rules
+
 - [Language: TypeScript / JavaScript]
 - [Styling approach]
 - [File organization rules]
 - [Any absolute constraints]
 
 ## Status
+
 Current milestone: [#]
 Last completed: [component/feature]
 Next up: [component/feature]
 
 ## Design Reference
+
 See: docs/DESIGN.md (or inline key tokens here)
 ```
 
 ### Prompt Cheat Sheet for Common Tasks
 
-| Task | Prompt Pattern |
-|---|---|
-| New component | "Create a `<Name />` component that [does X]. It should accept [props]. Style it with [approach]. Place it in `src/components/[folder]/`." |
-| Fix styling | "The [element] in [component] has [problem]. Change [property] to [value]." |
-| Add animation | "Add a [type] animation to [element] that triggers on [event]. Duration: [X]s, easing: [curve]." |
-| Responsive fix | "On mobile (< 768px), [component] should [change]. Currently it [problem]." |
-| Performance | "Run a performance audit on [page]. Identify any render-blocking resources, unnecessary re-renders, or heavy assets." |
-| Refactor | "Refactor [component] to extract [logic/styling] into a reusable [hook/utility/component]." |
+| Task           | Prompt Pattern                                                                                                                             |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| New component  | "Create a `<Name />` component that [does X]. It should accept [props]. Style it with [approach]. Place it in `src/components/[folder]/`." |
+| Fix styling    | "The [element] in [component] has [problem]. Change [property] to [value]."                                                                |
+| Add animation  | "Add a [type] animation to [element] that triggers on [event]. Duration: [X]s, easing: [curve]."                                           |
+| Responsive fix | "On mobile (< 768px), [component] should [change]. Currently it [problem]."                                                                |
+| Performance    | "Run a performance audit on [page]. Identify any render-blocking resources, unnecessary re-renders, or heavy assets."                      |
+| Refactor       | "Refactor [component] to extract [logic/styling] into a reusable [hook/utility/component]."                                                |
 
 ---
 
@@ -551,4 +589,4 @@ See: docs/DESIGN.md (or inline key tokens here)
 
 ---
 
-*Built for vibe coders who treat AI as a creative partner, not just a code generator.*
+_Built for vibe coders who treat AI as a creative partner, not just a code generator._
