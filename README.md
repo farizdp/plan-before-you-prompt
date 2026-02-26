@@ -1,4 +1,4 @@
-# Vibe Code Web Apps Plan Template
+# Plan Before You Prompt
 
 **A methodology-first guide for building web apps with Claude Code — plan before you prompt.**
 
@@ -33,11 +33,11 @@ Discovery → Master Prompt → Implementation Plan → Execution → Iteration
 
 The guide is stack-agnostic, but defaults to a modern web stack:
 
-- **Framework:** Next.js 14 (App Router)
-- **Styling:** Tailwind CSS
-- **Animations:** Framer Motion
+- **Framework:** Astro / Nuxt / SvelteKit
+- **Styling:** Tailwind CSS / UnoCSS
+- **Animations:** GSAP / Motion One
 - **Language:** TypeScript
-- **Deployment:** Vercel
+- **Deployment:** Netlify / Cloudflare Pages
 
 ---
 
